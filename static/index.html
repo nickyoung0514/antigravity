@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake: Quantum Drift</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 游戏层 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI 悬浮层 (Glassmorphism) -->
+        <div id="ui-layer">
+            
+            <!-- 登录/注册面板 -->
+            <div id="auth-panel" class="glass-panel active">
+                <h1 class="glitch-text" data-text="NEON SNAKE">NEON SNAKE</h1>
+                <p class="subtitle">Quantum Drift 🌌</p>
+                
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="USERNAME" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="PASSWORD">
+                </div>
+                <div id="auth-error" class="error-msg"></div>
+
+                <div class="btn-group">
+                    <button id="btn-login" class="neon-btn">LOGIN 登 录</button>
+                    <button id="btn-register" class="neon-btn secondary">REGISTER 注 册</button>
+                </div>
+                <div class="divider"><span>OR</span></div>
+                <button id="btn-guest" class="neon-btn outline">GUEST ACCESS 游 客 访 问</button>
+            </div>
+
+            <!-- 游戏大厅面板 -->
+            <div id="lobby-panel" class="glass-panel">
+                <h2 class="sys-msg">SYSTEM: <span id="lobby-username">GUEST_000</span>_ONLINE</h2>
+                
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="label">PLAYS</span>
+                        <span class="value" id="lobby-plays">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">MAX SCORE</span>
+                        <span class="value" id="lobby-max-score">0</span>
+                    </div>
+                </div>
+                
+                <div class="skin-toggle-container">
+                    <button id="btn-skin-gold" class="neon-btn gold-btn" disabled>CORE OVERLOAD 核心过载 [未解锁]</button>
+                </div>
+
+                <div class="leaderboard-container">
+                    <h3>[ GLOBAL RANKING ]</h3>
+                    <ul id="leaderboard-list">
+                        <!-- 排行榜数据将动态生成 -->
+                        <li><span class="rank">1</span><span class="name">Loading...</span><span class="score">---</span></li>
+                    </ul>
+                </div>
+
+                <button id="btn-start" class="neon-btn pulse">INITIALIZE SYSTEM 开始游戏</button>
+                <button id="btn-logout" class="neon-btn secondary text-sm">LOGOUT 退出</button>
+            </div>
+
+            <!-- 游戏内 HUD 与 结算面板 -->
+            <div id="hud-panel">
+                <div class="score-board">SCORE: <span id="current-score">0</span></div>
+            </div>
+            
+            <div id="game-over-panel" class="glass-panel">
+                <h1 class="red-glow">SYSTEM FAILURE</h1>
+                <h2>FINAL SCORE: <span id="final-score">0</span></h2>
+                <div class="btn-group">
+                    <button id="btn-restart" class="neon-btn">REBOOT 重 启</button>
+                    <button id="btn-to-lobby" class="neon-btn secondary">RETURN 返 回</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="js/api.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
